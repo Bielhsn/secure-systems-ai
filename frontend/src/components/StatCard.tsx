@@ -1,21 +1,32 @@
+import { ReactNode } from "react";
+
 interface Props {
   label: string;
   value: string | number;
+  icon?: ReactNode;
+  hint?: string;
   accent?: "purple" | "magenta" | "green" | "red";
 }
 
 const accents = {
-  purple: "border-vivo-purple-light text-vivo-purple-light",
-  magenta: "border-vivo-magenta text-vivo-magenta",
-  green: "border-emerald-400 text-emerald-400",
-  red: "border-red-400 text-red-400",
+  purple: { icon: "bg-vivo-purple/25 text-vivo-purple-light", value: "text-white" },
+  magenta: { icon: "bg-vivo-magenta/20 text-vivo-magenta", value: "text-vivo-magenta" },
+  green: { icon: "bg-emerald-500/15 text-emerald-400", value: "text-emerald-300" },
+  red: { icon: "bg-red-500/15 text-red-400", value: "text-red-300" },
 };
 
-export default function StatCard({ label, value, accent = "purple" }: Props) {
+export default function StatCard({ label, value, icon, hint, accent = "purple" }: Props) {
+  const style = accents[accent];
   return (
-    <div className={`rounded-xl bg-vivo-card border-l-4 ${accents[accent]} p-5 shadow-lg`}>
-      <p className="text-sm text-slate-400">{label}</p>
-      <p className="mt-1 text-3xl font-bold">{value}</p>
+    <div className="card card-hover p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-[13px] font-medium text-slate-400">{label}</p>
+          <p className={`mt-2 text-3xl font-bold tracking-tight ${style.value}`}>{value}</p>
+          {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+        </div>
+        {icon && <div className={`rounded-xl p-2.5 ${style.icon}`}>{icon}</div>}
+      </div>
     </div>
   );
 }

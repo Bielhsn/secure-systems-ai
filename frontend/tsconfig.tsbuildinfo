@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/StatCard.tsx","./src/components/StatusPill.tsx","./src/components/icons.tsx","./src/lib/api.ts","./src/pages/Healing.tsx","./src/pages/Incidents.tsx","./src/pages/Overview.tsx","./src/pages/Scripts.tsx"],"version":"5.9.3"}
