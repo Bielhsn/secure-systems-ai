@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+pydantic-settings>=2.7
+celery>=5.4
+langchain>=0.3
+langchain-google-genai>=2.0
+chromadb>=0.6
+prometheus-fastapi-instrumentator>=7.0
+httpx>=0.28
+pytest>=8.3
