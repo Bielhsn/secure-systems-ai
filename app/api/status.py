@@ -22,19 +22,15 @@ def get_status(job_id: str):
 
     if not job:
         return {
-            "job_id": job.id,
-            "status": job.status,
-            "result": job.result,
-            "report_path":
-                job.report_path,
-            "error_message":
-                job.error_message
+            "error": "job_not_found"
         }
 
     return {
         "job_id": job.id,
         "status": job.status,
         "result": job.result,
+        "report_path":
+            job.report_path,
         "error_message":
             job.error_message
     }
